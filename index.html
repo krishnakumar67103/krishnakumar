@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>📚 Library Book Issue</h2>
+        
+        {% if success_msg %}
+            <p class="success">{{ success_msg }}</p>
+        {% endif %}
+
+        <form action="/issue_book" method="POST">
+            <label>Student Name:</label>
+            <input type="text" name="student_name" placeholder="Enter Student Name" required>
+
+            <label>Book Title:</label>
+            <input type="text" name="book_title" placeholder="Enter Book Title" required>
+
+            <label>How many days needed?:</label>
+            <select name="issue_days" required>
+                <option value="5">5 Days (No Fine)</option>
+                <option value="10">10 Days (Fine: ₹20)</option>
+                <option value="15">15 Days (Fine: ₹50)</option>
+            </select>
+
+            <button type="submit">Issue Book</button>
+        </form>
+
+        <br>
+        <a href="/dashboard" class="btn-link">📊 View Issued Books Log</a>
+    </div>
+</body>
+</html>
