@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container large">
+        <h2>📊 Library Issued Books Log</h2>
+        
+        <div class="summary-box">
+            <h3>Total Fine Collected: ₹{{ total_fine }}</h3>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Book Title</th>
+                    <th>Days Issued</th>
+                    <th>Fine Paid</th>
+                    <th>Issued Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.id }}</td>
+                    <td>{{ log.student_name }}</td>
+                    <td>{{ log.book_title }}</td>
+                    <td>{{ log.issue_days }} Days</td>
+                    <td>₹{{ log.fine_amount }}</td>
+                    <td>{{ log.issue_time }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <br>
+        <a href="/" class="btn-link">⬅️ Back to Issue Form</a>
+    </div>
+</body>
+</html>
